@@ -1,0 +1,62 @@
+resilience4j.circuitbreaker:
+    configs:
+        default:
+            slidingWindowSize: 10
+            permittedNumberOfCallsInHalfOpenState: 2
+            failureRateThreshold: 50
+            waitDurationInOpenState: 10000
+        chanteurCircuitBreaker:
+            slidingWindowSize: 10
+            permittedNumberOfCallsInHalfOpenState: 2
+            failureRateThreshold: 50
+            waitDurationInOpenState: 10000
+            minimumNumberOfCalls: 5
+resilience4j.timelimiter:
+    configs:
+        default:
+            timeoutDuration: 10s
+        chanteurCircuitBreaker:
+            timeoutDuration: 30s
+server:
+    port: 7073
+
+spring:
+    application:
+        name: gatewayserver
+    cloud:
+        config:
+            enabled: false
+        discovery:
+            enabled: true
+        gateway:
+            #routes:
+                #- id: r1
+                 #uri: lb://HIPHOP-MICROSERVICE
+                  #predicates:
+                      #- Path=/api/hiphops/**
+                #- id: r2
+                  #uri: lb://CHANTEUR
+                  #predicates:
+                     # - Path=/api/chanteurs/**
+            discovery:
+                locator:
+                    enabled: false
+
+eureka:
+    client:
+        register-with-eureka: true
+        fetch-registry: true
+        registry-fetch-interval-seconds: 5
+        service-url:
+            defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
+    instance:
+        prefer-ip-address: true
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: '*'
+    endpoint:
+        gateway:
+            access: unrestricted

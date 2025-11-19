@@ -1,0 +1,43 @@
+spring:
+  profiles:
+    active: "prod"
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:9999}/"
+  application:
+    name: chanteur-microservice
+  datasource:
+    url: 'jdbc:mysql://mysqldb:3306/test?useSSL=false&serverTimezone=UTC'
+    username: root
+    password: root
+  h2:
+    console:
+      enabled: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  cloud:
+    config:
+      enabled: true
+      name: type-microservice
+    discovery:
+      enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://host.docker.internal:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+server:
+  port: 7070
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+build:
+  version: "1.0"

@@ -1,0 +1,12 @@
+package com.rami.chanteurs.service;
+
+import com.rami.chanteurs.dto.HiphopDto;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient(url = "http://localhost:7070", value = "CHANTEUR-MICROSERVICE")
+public interface APIClient {
+    @GetMapping("api/chanteurs/{chanteur-description}")
+    HiphopDto getHiphopByDesc(@PathVariable("chanteur-description") String chanteurDescription);
+}

@@ -1,0 +1,40 @@
+server:
+    port: 7073
+spring:
+    application:
+        name: gatewayserver
+    cloud:
+        config:
+            enabled: false
+        discovery:
+            enabled: true
+        gateway:
+            routes:
+                - id : r1
+                  uri : lb://chanteur
+                  predicates:
+                      - Path=/api/chanteurs/id/**
+                  order: 1
+                - id: r2
+                  uri: lb://CHANTEUR-MICROSERVICE
+                  predicates:
+                      - Path=/api/chanteurs/**
+                  order: 2
+            discovery:
+                locator:
+                    enabled: false
+    eureka:
+        client:
+            service-url:
+                defaultZone: 'http://localhost:8761/eureka/'
+management:
+    endpoints:
+        web:
+            exposure:
+                include: '*'
+    endpoint:
+        gateway:
+            access: unrestricted
+eureka:
+    instance:
+        prefer-ip-address: true
